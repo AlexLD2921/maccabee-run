@@ -111,6 +111,13 @@ html,body{height:100%;overflow:hidden;background:var(--navy-dark);font-family:'F
 .menorah .fresh{animation:fillpulse 1.1s ease-in-out 4}
 @keyframes fillpulse{50%{fill:#fff8d6;stroke:#ffd166}}
 .fadein{animation:fadein .6s ease both}
+bdi{white-space:nowrap}
+@media (max-width:600px){
+  .oilbar{width:calc(100vw - 24px);top:58px}
+  .progress{top:96px;width:60vw}
+  .hud-left .hearts{margin-top:66px}
+  .toast{top:30vh;white-space:normal;max-width:90vw;text-align:center}
+}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .spark{position:fixed;top:-20px;width:10px;height:10px;z-index:12;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -124,7 +131,7 @@ html,body{height:100%;overflow:hidden;background:var(--navy-dark);font-family:'F
   <div class="hud-left">
     <div class="lvl" id="hudLevel">Level 1</div>
     <div class="hearts" id="hudHearts"></div>
-    <div class="letters" id="hudLetters" dir="rtl"></div>
+    <div class="letters" id="hudLetters"></div>
     <div class="powers" id="hudPowers"></div>
   </div>
   <div class="hud-right">
@@ -288,8 +295,10 @@ const LAMPS_BY_LEVEL = [[0], [6], [1, 5], [2, 4], [3]];
 const LEVELS = [
   {
     name: "Modi'in",
-    blurb: "It all starts in Mattityahu's village. Grab the olive oil and run! Jump over rocks and dodge the carts.",
-    speed: 13, length: 520, gapMin: 21, gapMax: 27, ratio: 0.42, impure: 0.15,
+    blurb: "Tip: jump over the rocks and switch lanes to dodge the carts.",
+    story: "Over 2,000 years ago, the Greek king Antiochus ruled Eretz Yisrael. He banned Shabbat and Torah learning, and wanted everyone to bow to Greek idols. In the village of Modi'in, an old Kohen called Mattityahu refused. He called out: <b>“Mi laHashem elai!”</b> (“Whoever is with Hashem, follow me!”)",
+    fact: "Mattityahu had five brave sons: Yochanan, Shimon, Yehudah, Elazar and Yonatan. Yehudah became the leader of the fight.",
+    speed: 11, length: 480, gapMin: 24, gapMax: 30, ratio: 0.38, impure: 0.12,
     patterns: { single_low: 3, single_block: 3 },
     theme: {
       skyTop: '#7cc7f5', skyBot: '#e6f6ff', sun: '#fff3b0', sunY: .38,
@@ -300,8 +309,10 @@ const LEVELS = [
   },
   {
     name: 'The Hills of Judea',
-    blurb: 'Hide in the hills like the Maccabees did. Watch out for low branches. Slide under them!',
-    speed: 15, length: 620, gapMin: 19, gapMax: 25, ratio: 0.45, impure: 0.25,
+    blurb: 'Tip: swipe down (or press ↓) to slide under low branches.',
+    story: "Mattityahu and his sons escaped to the hills of Judea. Other brave Jews joined them, hiding in caves and getting ready to fight for the Torah. After Mattityahu passed away, his son <b>Yehudah</b> became their leader.",
+    fact: "Yehudah was called <b>HaMaccabi</b>. <i>Makevet</i> means “hammer”, because he struck the enemy like a hammer. Some say it also stands for <bdi>מי כמכה באלים ה׳</bdi>: “Who is like You among the mighty, Hashem?” That's where the Maccabee hammer bonus comes from!",
+    speed: 12, length: 560, gapMin: 23, gapMax: 28, ratio: 0.4, impure: 0.2,
     patterns: { single_low: 3, single_block: 2, single_high: 3, full_low: 1 },
     theme: {
       skyTop: '#8cbff0', skyBot: '#f6eedc', sun: '#fff3b0', sunY: .32,
@@ -312,9 +323,11 @@ const LEVELS = [
   },
   {
     name: 'The Greek Camp',
-    blurb: 'Sneak through the Greek army camp. Dodge tents, spears and… is that an elephant?!',
-    speed: 17, length: 720, gapMin: 18, gapMax: 23, ratio: 0.48, impure: 0.35,
-    patterns: { single_low: 2, single_block: 2, single_high: 2, double_block: 3, full_low: 1, full_high: 1 },
+    blurb: 'Tip: look for the open lane between the tents… and watch out for elephants!',
+    story: "The Greek army was enormous, with thousands of soldiers, shiny armour and even <b>war elephants</b>! The Maccabees were just a small group, but they trusted in Hashem and fought bravely. Mattityahu's son Elazar even charged at the biggest elephant of all!",
+    fact: "In <i>Al HaNissim</i> we thank Hashem for handing over “the many into the hands of the few” (<bdi>רבים ביד מעטים</bdi>). The small Maccabee army won battle after battle!",
+    speed: 13, length: 640, gapMin: 22, gapMax: 27, ratio: 0.42, impure: 0.25,
+    patterns: { single_low: 2, single_block: 2, single_high: 2, double_block: 2, full_low: 1, full_high: 1 },
     theme: {
       skyTop: '#ff8f5a', skyBot: '#ffe0a3', sun: '#fff0c2', sunY: .7,
       ground: '#c99560', groundAlt: '#bd8854', road: '#e2b582', roadAlt: '#d8a976', edge: '#8f5f3a',
@@ -324,8 +337,10 @@ const LEVELS = [
   },
   {
     name: 'Yerushalayim',
-    blurb: "You've reached the city! Weave through the busy market streets on the way to the Temple.",
-    speed: 19, length: 820, gapMin: 17, gapMax: 22, ratio: 0.5, impure: 0.4,
+    blurb: 'Tip: some rows have a jump, a slide and a wall. Pick the one you can do!',
+    story: "At last the Maccabees reached Yerushalayim. But the Beit Hamikdash was in a terrible state. The Greeks had filled it with idols and made it <i>tamei</i> (impure). The Maccabees cleaned it, built a new <i>mizbeach</i> (altar) and got ready to light the Menorah again.",
+    fact: "<b>Chanukah</b> means “dedication”, because the Beit Hamikdash was dedicated all over again. Some also read it as <bdi>חנו כ״ה</bdi>: “they rested on the 25th” of Kislev.",
+    speed: 14, length: 720, gapMin: 21, gapMax: 26, ratio: 0.44, impure: 0.3,
     patterns: { single_low: 2, single_high: 2, double_block: 3, full_low: 1, full_high: 1, mixed: 2 },
     theme: {
       skyTop: '#74ade6', skyBot: '#fff0cf', sun: '#fff3b0', sunY: .3,
@@ -336,8 +351,10 @@ const LEVELS = [
   },
   {
     name: 'The Beit Hamikdash',
-    blurb: 'Clear the courtyard and find the one jar of oil still sealed by the Kohen Gadol!',
-    speed: 20.5, length: 880, gapMin: 16, gapMax: 21, ratio: 0.52, impure: 0.5,
+    blurb: 'Tip: at the very end, grab the glowing sealed jar!',
+    story: "To light the Menorah they needed <b>pure olive oil</b>, but the Greeks had made almost all of it impure. They searched everywhere and found just <b>one small jar</b> still sealed with the Kohen Gadol's seal. It was only enough for one day…",
+    fact: "The Menorah in the Beit Hamikdash had <b>7 branches</b>. The chanukiah we light at home has <b>8 lights</b>, one for each night, plus the <b>shamash</b>, the helper candle.",
+    speed: 15, length: 780, gapMin: 20, gapMax: 25, ratio: 0.45, impure: 0.35,
     patterns: { single_low: 2, single_high: 2, double_block: 3, full_low: 1, full_high: 1, mixed: 3 },
     theme: {
       skyTop: '#1f3c88', skyBot: '#f4ae6a', sun: '#ffd8a0', sunY: .82,
@@ -352,8 +369,9 @@ const LEVELS = [
    SAVE DATA
    ========================================================= */
 const SAVE_KEY = 'maccabeeRun.v1';
-let save = { unlocked: 1, done: [], muted: false };
+let save = { unlocked: 1, done: [], muted: false, gentle: false, stars: {} };
 try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); } catch (e) {}
+if (!save.stars || typeof save.stars !== 'object') save.stars = {};
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
 /* =========================================================
@@ -389,7 +407,10 @@ const SFX = {
   fail: () => [392, 330, 262].forEach((f, i) => tone(f, 0.32, 'triangle', 0.09, 0, i * 0.18)),
   sealed: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.4, 'sine', 0.11, 0, i * 0.1)),
   light: () => tone(1046 + Math.random() * 200, 0.25, 'sine', 0.07),
-  day: () => tone(659, 0.18, 'triangle', 0.07)
+  day: () => tone(659, 0.18, 'triangle', 0.07),
+  letter: () => [988, 1319].forEach((f, i) => tone(f, 0.16, 'triangle', 0.1, 0, i * 0.07)),
+  power: () => [523, 784, 1047, 1319].forEach((f, i) => tone(f, 0.16, 'square', 0.05, 0, i * 0.06)),
+  smash: () => { tone(110, 0.25, 'square', 0.09, -60); tone(70, 0.3, 'sawtooth', 0.06, -30, 0.02); }
 };
 
 /* =========================================================
@@ -434,6 +455,7 @@ const state = {
   mode: 'menu', level: 0, dist: 0, prevDist: 0, speed: 0,
   oil: 0, target: 0, hearts: 3, objects: [], popups: [],
   chase: 0, shake: 0, endTimer: 0, sealedFound: false, metTarget: false, time: 0,
+  letters: [false, false, false, false], hammer: 0, magnet: 0, bumps: 0, collected: 0, levelTime: 0, parts: [],
   player: { lane: 0, x: 0, y: 0, vy: 0, slide: 0, inv: 0, run: 0 }
 };
 
@@ -449,6 +471,7 @@ function buildLevel(i) {
   const blockVariant = () => (i === 2 && Math.random() < 0.3) ? 'elephant' : null;
 
   let z = 40;
+  const slots = [];
   const endZ = L.length - (i === 4 ? 55 : 30);
 
   // opening line of oil to get going
@@ -477,10 +500,22 @@ function buildLevel(i) {
       for (let k = 0; k < n; k++) { add('drop', dropLane, z + 5 + k * 2.4, { y: 0.55 }); drops++; }
     }
     const others = lanes.filter(l => l !== dropLane);
-    if (Math.random() < L.impure) add('impure', pickOne(others), z + gap * 0.5);
-    else if (Math.random() < 0.06) add('donut', pickOne(others), z + gap * 0.5, { y: 0.6 });
+    slots.push({ z: z + gap * 0.3, lane: pickOne(others) });
+    if (Math.random() < L.impure) add('impure', pickOne(others), z + gap * 0.62);
+    else if (Math.random() < 0.07) add('donut', pickOne(others), z + gap * 0.62, { y: 0.6 });
     z += gap;
   }
+
+  // bonuses: the 4 dreidel letters spread through the level, plus a hammer and a dreidel
+  const used = new Set();
+  const takeSlot = frac => {
+    let best = -1, bd = 1e9;
+    slots.forEach((sl, k) => { if (used.has(k)) return; const d = Math.abs(sl.z - L.length * frac); if (d < bd) { bd = d; best = k; } });
+    if (best < 0) return null; used.add(best); return slots[best];
+  };
+  ['נ', 'ג', 'ה', 'ש'].forEach((ch, k) => { const sl = takeSlot(0.16 + k * 0.2); if (sl) add('letter', sl.lane, sl.z, { y: 0.75, ch, idx: k }); });
+  const hs = takeSlot(rand(0.22, 0.45)); if (hs) add('hammer', hs.lane, hs.z, { y: 0.75 });
+  const ds = takeSlot(rand(0.5, 0.8)); if (ds) add('dreidel', ds.lane, ds.z, { y: 0.75 });
 
   if (i === 4) add('sealed', 0, L.length, { y: 0 });
   else add('finish', 0, L.length);
@@ -495,6 +530,8 @@ function resetRun(i) {
   state.oil = 0; state.hearts = 3; state.popups = [];
   state.chase = 0; state.shake = 0; state.endTimer = 0;
   state.sealedFound = false; state.metTarget = false;
+  state.letters = [false, false, false, false]; state.hammer = 0; state.magnet = 0;
+  state.bumps = 0; state.collected = 0; state.levelTime = 0; state.parts = [];
   Object.assign(state.player, { lane: 0, x: 0, y: 0, vy: 0, slide: 0, inv: 0 });
   camX = 0;
   buildLevel(i);
@@ -564,11 +601,12 @@ function update(dt) {
 
   const L = LEVELS[state.level];
   const prog = clamp(state.dist / L.length, 0, 1);
-  state.speed = L.speed * (1 + 0.12 * prog);
+  state.speed = L.speed * (save.gentle ? 0.8 : 1) * (1 + 0.08 * prog);
+  state.levelTime += dt;
   state.prevDist = state.dist;
   state.dist += state.speed * dt;
 
-  p.x += (p.lane * LANE_W - p.x) * Math.min(1, dt * 14);
+  p.x += (p.lane * LANE_W - p.x) * Math.min(1, dt * 17);
   camX = p.x * 0.55;
   if (p.y > 0 || p.vy > 0) { p.vy -= GRAV * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; } }
   if (p.slide > 0) p.slide -= dt;
@@ -576,6 +614,19 @@ function update(dt) {
   p.run += dt * state.speed * 0.75;
   if (state.chase > 0) state.chase -= dt;
   if (state.shake > 0) state.shake -= dt;
+  if (state.hammer > 0) state.hammer -= dt;
+  if (state.magnet > 0) {
+    state.magnet -= dt;
+    // the spinning dreidel pulls nearby oil towards you
+    const k = Math.min(1, dt * 6);
+    for (const o of state.objects) {
+      if (o.kind !== 'drop' || o.hit) continue;
+      const dz = o.z - state.dist;
+      if (dz > -0.5 && dz < 16) { o.x += (p.x - o.x) * k; o.y += (p.y + 0.8 - o.y) * k; }
+    }
+  }
+  state.parts.forEach(q => { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 900 * dt; });
+  state.parts = state.parts.filter(q => q.t < 0.9);
 
   // collisions (swept so fast frames never skip an object)
   const lo = state.prevDist - 0.5, hi = state.dist + 0.5;
@@ -590,16 +641,37 @@ function update(dt) {
       continue;
     }
     if (o.z < lo) continue;
-    const near = Math.abs(o.x - p.x) < (o.kind === 'block' ? 0.8 : 0.75);
+    const near = Math.abs(o.x - p.x) < (o.kind === 'block' ? 0.75 : o.kind === 'low' || o.kind === 'high' ? 0.7 : 0.8);
     if (!near) continue;
     switch (o.kind) {
-      case 'low': if (p.y < 0.72) bump(o); break;
+      case 'low': if (p.y < 0.65) bump(o); break;
       case 'high': if (!sliding) bump(o); break;
       case 'block': bump(o); break;
       case 'drop':
         if (o.y + 0.25 > p.y - 0.1 && o.y - 0.25 < top) {
-          o.hit = true; state.oil++; SFX.drop();
-          if (!state.metTarget && state.oil >= state.target) { state.metTarget = true; SFX.full(); toast('Enough oil! Now reach the end!'); }
+          o.hit = true; state.oil++; state.collected++; SFX.drop(); checkTarget();
+        }
+        break;
+      case 'letter':
+        if (o.y + 0.45 > p.y - 0.1 && o.y - 0.45 < top) {
+          o.hit = true; state.letters[o.idx] = true; SFX.letter();
+          popup(o.ch, '#ffd166', true);
+          if (state.letters.every(Boolean)) {
+            state.oil += 10; SFX.sealed(); checkTarget();
+            toast('נס גדול היה שם! All 4 letters: +10 oil');
+          } else toast(`Dreidel letter ${o.ch}: ${state.letters.filter(Boolean).length} of 4`);
+        }
+        break;
+      case 'hammer':
+        if (o.y + 0.45 > p.y - 0.1 && o.y - 0.45 < top) {
+          o.hit = true; state.hammer = 7; SFX.power();
+          toast('Maccabee hammer! Smash through anything!');
+        }
+        break;
+      case 'dreidel':
+        if (o.y + 0.45 > p.y - 0.1 && o.y - 0.45 < top) {
+          o.hit = true; state.magnet = 8; SFX.power();
+          toast('Spinning dreidel! The oil comes to you!');
         }
         break;
       case 'impure':
@@ -608,7 +680,7 @@ function update(dt) {
       case 'donut':
         if (p.y < 1.4) {
           o.hit = true; SFX.life();
-          if (state.hearts < 3) { state.hearts++; popup('Sufganiyah! +1 heart', '#fff3b0'); } else { state.oil += 2; popup('Sufganiyah! +2 oil', '#fff3b0'); }
+          if (state.hearts < 3) { state.hearts++; popup('Sufganiyah! +1 heart', '#fff3b0'); } else { state.oil += 2; popup('Sufganiyah! +2 oil', '#fff3b0'); checkTarget(); }
         }
         break;
       case 'sealed':
@@ -632,10 +704,23 @@ function update(dt) {
   }
 }
 
+function checkTarget() {
+  if (!state.metTarget && state.oil >= state.target) { state.metTarget = true; SFX.full(); toast('Enough oil! Now reach the end!'); }
+}
+
 function bump(o) {
   o.hit = true;
   const p = state.player;
+  if (state.hammer > 0) {
+    // smash!
+    o.smashed = true; SFX.smash(); state.shake = 0.15;
+    const P = project(o.x, 0.6, Math.max(o.z, state.dist + 0.5));
+    if (P) for (let i = 0; i < 14; i++) state.parts.push({ x: P.x, y: P.y, vx: rand(-260, 260), vy: rand(-420, -120), t: 0, c: pickOne(['#c08a1e', '#ffd166', '#8f8a84', '#6b4a2e']), r: rand(3, 7) });
+    popup('Smash!', '#ffd166');
+    return;
+  }
   if (p.inv > 0) return;
+  state.bumps++;
   state.hearts--; state.oil = Math.max(0, state.oil - 2);
   p.inv = 1.4; state.chase = 2.6; state.shake = 0.3;
   SFX.hit();
@@ -648,25 +733,58 @@ function finishLevel() {
   state.mode = 'complete';
   SFX.win();
   const lvl = state.level;
+  const got = [true, state.bumps <= 1, state.letters.every(Boolean)];
+  const n = got.filter(Boolean).length;
+  save.stars[lvl] = Math.max(save.stars[lvl] || 0, n);
   if (!save.done.includes(lvl)) save.done.push(lvl);
   save.unlocked = Math.max(save.unlocked, Math.min(5, lvl + 2));
   persist();
   if (lvl === 4) { showWin(); return; }
+
+  const L = LEVELS[lvl];
   const lamps = LAMPS_BY_LEVEL[lvl].length;
-  document.getElementById('doneKicker').textContent = `Level ${lvl + 1} complete!`;
-  document.getElementById('doneTitle').textContent = pickOne(['Well run!', 'Brilliant!', 'Yasher koach!', 'Amazing!']);
-  document.getElementById('doneText').innerHTML = `You collected <b>${state.oil}</b> drops of pure oil and filled <b>${lamps === 1 ? 'a lamp' : lamps + ' lamps'}</b> of the Menorah!`;
-  document.getElementById('doneMenorah').innerHTML = menorahSVG(filledLamps(), [], LAMPS_BY_LEVEL[lvl]);
+  $('doneKicker').textContent = `Level ${lvl + 1} complete!`;
+  $('doneTitle').textContent = n === 3 ? 'Perfect run!' : pickOne(['Well run!', 'Brilliant!', 'Yasher koach!', 'Amazing!']);
+  // stars pop in one by one
+  $('doneStars').innerHTML = [0, 1, 2].map(i => STAR_SVG(i === 1 ? 'mid' : '')).join('');
+  const starEls = $('doneStars').querySelectorAll('svg');
+  got.forEach((g, i) => { if (g) setTimeout(() => { starEls[i].classList.add('on'); SFX.letter(); }, 450 + i * 380); });
+  const crit = ['Finished the level', 'Lost no more than 1 heart', 'Found all 4 dreidel letters'];
+  $('doneChecks').innerHTML = crit.map((c, i) => `<li class="${got[i] ? 'ok' : ''}"><b>${got[i] ? '✓' : i + 1}</b>${c}</li>`).join('');
+  $('doneMenorah').innerHTML = menorahSVG(filledLamps(), [], LAMPS_BY_LEVEL[lvl]);
+  $('doneText').innerHTML = `You filled <b>${lamps === 1 ? 'a lamp' : lamps + ' lamps'}</b> of the Menorah!`;
+  const heb = ['נ', 'ג', 'ה', 'ש'].map((c, i) => `<i class="${state.letters[i] ? 'got' : ''}">${c}</i>`).join('');
+  $('doneStats').innerHTML = `
+    <div class="stat"><small>Oil collected</small><b>${state.oil}</b> <small style="display:inline">/ ${state.target} needed</small></div>
+    <div class="stat"><small>Hearts left</small><b>${'❤'.repeat(state.hearts) || '0'}</b></div>
+    <div class="stat"><small>Dreidel letters</small><b class="heb">${heb}</b></div>
+    <div class="stat"><small>Time</small><b>${Math.round(state.levelTime)}s</b></div>`;
+  $('doneFact').innerHTML = L.fact;
   show('scrDone');
+  confetti(28);
 }
 
+const FAIL_TIPS = [
+  'Swipe down (or press ↓) to slide under branches, spears and beams.',
+  'Grab a <b>Maccabee hammer</b> to smash straight through obstacles for 7 seconds.',
+  'The <b>spinning dreidel</b> pulls oil towards you. It\'s great for filling the meter fast.',
+  'Find all four letters, <bdi>נ ג ה ש</bdi>, for a bonus of +10 oil.',
+  'A <b>sufganiyah</b> gives you back a heart.',
+  'Too fast? Go back to the menu and switch the speed to <b>Gentle</b>.',
+  'Watch out for the cracked jars. Impure oil takes 3 drops away!'
+];
 function fail(reason) {
   state.mode = 'fail';
   SFX.fail();
-  const t = document.getElementById('failTitle'), x = document.getElementById('failText');
+  const t = $('failTitle'), x = $('failText');
   if (reason === 'caught') { t.textContent = 'Caught!'; x.textContent = 'The Greek patrol caught up with you. Dodge, jump and slide to keep ahead!'; }
   else { t.textContent = 'Not enough oil'; x.innerHTML = `You made it to the end, but only had <b>${state.oil}</b> of the <b>${state.target}</b> drops you needed. Grab more on the way!`; }
+  $('failTip').innerHTML = reason === 'oil' ? pickOne([FAIL_TIPS[2], FAIL_TIPS[3], FAIL_TIPS[6]]) : pickOne(FAIL_TIPS);
   show('scrFail');
+}
+
+function STAR_SVG(cls) {
+  return `<svg class="${cls}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffd166" stroke="#c08a1e" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 }
 
 /* =========================================================
@@ -1020,7 +1138,44 @@ function drawPickup(o, P) {
     const pulse = 0.5 + 0.5 * Math.sin(state.time * 6);
     ctx.globalAlpha = 0.25 + pulse * 0.2; circ(P.x, P.y - 0.7 * P.s, 1.0 * P.s, '#ffd166'); ctx.globalAlpha = 1;
     shadow(o.x, o.z, 0.5); drawJar(P.x, P.y, P.s * 1.4, false);
+  } else if (o.kind === 'letter' || o.kind === 'hammer' || o.kind === 'dreidel') {
+    const Q = project(o.x, o.y + bob * 1.5, o.z); if (!Q) return;
+    shadow(o.x, o.z, 0.35);
+    const pulse = 0.5 + 0.5 * Math.sin(state.time * 6 + o.z);
+    ctx.globalAlpha *= 0.25 + pulse * 0.25; circ(Q.x, Q.y, 0.6 * Q.s, o.kind === 'letter' ? '#ffffff' : '#ffd166'); ctx.globalAlpha = Math.min(1, ctx.globalAlpha / (0.25 + pulse * 0.25));
+    if (o.kind === 'letter') drawLetterTile(Q.x, Q.y, Q.s * 0.8, o.ch);
+    else if (o.kind === 'hammer') drawHammer(Q.x, Q.y, Q.s * 0.9, Math.sin(state.time * 4) * 0.4);
+    else drawDreidel(Q.x, Q.y, Q.s * 0.9, state.time);
   }
+}
+
+function drawLetterTile(x, y, u, ch) {
+  ctx.fillStyle = '#1f3c88'; rrect(x - 0.38 * u, y - 0.38 * u, 0.76 * u, 0.76 * u, 0.16 * u); ctx.fill();
+  ctx.lineWidth = Math.max(1.5, 0.07 * u); ctx.strokeStyle = '#ffd166'; ctx.stroke();
+  ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 ${Math.max(8, 0.55 * u)}px Fredoka, 'Arial Hebrew', Arial, sans-serif`;
+  ctx.fillText(ch, x, y + 0.03 * u);
+  ctx.textBaseline = 'alphabetic';
+}
+function drawHammer(x, y, u, ang) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang - 0.5);
+  ctx.fillStyle = '#8a5a2b'; rrect(-0.06 * u, -0.1 * u, 0.12 * u, 0.62 * u, 0.05 * u); ctx.fill();
+  ctx.fillStyle = '#ffd166'; rrect(-0.3 * u, -0.34 * u, 0.6 * u, 0.26 * u, 0.06 * u); ctx.fill();
+  ctx.lineWidth = Math.max(1, 0.04 * u); ctx.strokeStyle = '#c08a1e'; ctx.stroke();
+  ctx.fillStyle = '#fff3b0'; ctx.fillRect(-0.24 * u, -0.3 * u, 0.2 * u, 0.06 * u);
+  ctx.restore();
+}
+function drawDreidel(x, y, u, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 9) * 0.18);
+  const w = 0.24 * u * (0.65 + 0.35 * Math.abs(Math.cos(t * 6)));
+  ctx.fillStyle = '#c08a1e'; ctx.fillRect(-0.04 * u, -0.48 * u, 0.08 * u, 0.2 * u);
+  ctx.fillStyle = '#1f3c88'; rrect(-w, -0.3 * u, w * 2, 0.42 * u, 0.06 * u); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-w, 0.1 * u); ctx.lineTo(w, 0.1 * u); ctx.lineTo(0, 0.42 * u); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 ${Math.max(7, 0.3 * u)}px Fredoka, 'Arial Hebrew', Arial, sans-serif`;
+  ctx.fillText('נגהש'[Math.floor(t * 3) % 4], 0, -0.08 * u);
+  ctx.textBaseline = 'alphabetic';
+  ctx.restore();
 }
 
 function drawFinish(o, T) {
@@ -1039,6 +1194,15 @@ function drawPlayer() {
   const P = project(p.x, p.y, state.dist); if (!P) return;
   const u = P.s, x = P.x, y = P.y;
   shadow(p.x, state.dist, 0.45 * (1 - Math.min(0.5, p.y * 0.2)));
+  if (state.hammer > 0 || state.magnet > 0) {
+    const pulse = 0.5 + 0.5 * Math.sin(state.time * 10);
+    const fade = Math.min(1, Math.max(state.hammer, state.magnet) / 1.2);
+    ctx.globalAlpha = (0.18 + 0.14 * pulse) * fade;
+    ell(x, y - 0.8 * u, 0.75 * u, 1.05 * u, state.hammer > 0 ? '#ffd166' : '#9fc3ff');
+    ctx.globalAlpha = 1;
+  }
+  if (state.magnet > 0) drawDreidel(x, y - 2.05 * u, u * 0.55, state.time * 1.5);
+  if (state.hammer > 0) drawHammer(x + 0.55 * u, y - 1.25 * u, u * 0.7, Math.sin(state.time * 14) * 0.7);
   if (p.inv > 0 && Math.floor(p.inv * 10) % 2 === 0) ctx.globalAlpha = 0.45;
   const ph = p.run * 1.3;
   const skin = '#e3b07f', hair = '#3b2414', tunic = '#1f3c88', gold = '#ffd166';
@@ -1145,7 +1309,7 @@ function render() {
   }
   for (const o of state.objects) {
     if (o.z < zMin || o.z > zMax) continue;
-    if (o.hit && o.kind !== 'low' && o.kind !== 'high' && o.kind !== 'block') continue;
+    if (o.smashed || (o.hit && o.kind !== 'low' && o.kind !== 'high' && o.kind !== 'block')) continue;
     if (o.kind === 'finish') items.push({ z: o.z, special: () => drawFinish(o, T) });
     else if (o.kind === 'low' || o.kind === 'high' || o.kind === 'block') items.push({ z: o.z, x: o.x, draw: P => drawObstacle(o, P, T) });
     else items.push({ z: o.z, x: o.x, draw: P => drawPickup(o, P) });
@@ -1162,6 +1326,8 @@ function render() {
   }
   ctx.globalAlpha = 1;
   drawPatrol();
+  for (const q of state.parts) { ctx.globalAlpha = clamp(1 - q.t / 0.9, 0, 1); ctx.fillStyle = q.c; ctx.fillRect(q.x - q.r / 2, q.y - q.r / 2, q.r, q.r); }
+  ctx.globalAlpha = 1;
 
   // popups
   for (const pp of state.popups) {
@@ -1182,14 +1348,21 @@ const $ = id => document.getElementById(id);
 const HEART = on => `<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${on ? '#e0475b' : 'rgba(255,255,255,.35)'}" stroke="#fff" stroke-width="1.5"/></svg>`;
 let lastHud = '';
 function updateHud() {
-  const key = `${state.oil}|${state.target}|${state.hearts}|${Math.floor(state.dist)}`;
+  const key = `${state.oil}|${state.target}|${state.hearts}|${Math.floor(state.dist)}|${state.letters.join()}|${Math.ceil(state.hammer * 4)}|${Math.ceil(state.magnet * 4)}`;
   if (key === lastHud) return; lastHud = key;
+  $('hudLetters').innerHTML = [3, 2, 1, 0].map(i => `<span class="${state.letters[i] ? 'got' : ''}">${'נגהש'[i]}</span>`).join('');
+  let pw = '';
+  if (state.hammer > 0) pw += `<div class="power">${ICON_HAMMER}Hammer<span class="pbar"><i style="width:${clamp(state.hammer / 7, 0, 1) * 100}%"></i></span></div>`;
+  if (state.magnet > 0) pw += `<div class="power">${ICON_DREIDEL}Dreidel<span class="pbar"><i style="width:${clamp(state.magnet / 8, 0, 1) * 100}%"></i></span></div>`;
+  $('hudPowers').innerHTML = pw;
   $('oilText').textContent = `${state.oil} / ${state.target}`;
   $('oilFill').style.width = `${clamp(state.oil / state.target, 0, 1) * 100}%`;
   $('oilbar').classList.toggle('full', state.oil >= state.target);
   $('hudHearts').innerHTML = [0, 1, 2].map(i => HEART(i < state.hearts)).join('');
   $('progFill').style.width = `${clamp(state.dist / LEVELS[state.level].length, 0, 1) * 100}%`;
 }
+const ICON_HAMMER = '<svg viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><rect x="10.8" y="9" width="2.4" height="12" rx="1" fill="#a06a35"/><rect x="5" y="4" width="14" height="6" rx="1.6" fill="#ffd166" stroke="#c08a1e" stroke-width="1.4"/></g></svg>';
+const ICON_DREIDEL = '<svg viewBox="0 0 24 24"><rect x="11" y="1.5" width="2" height="5" fill="#ffd166"/><rect x="6" y="6" width="12" height="9" rx="1.5" fill="#fff" stroke="#ffd166" stroke-width="1.4"/><path d="M6 14.5h12L12 22z" fill="#fff" stroke="#ffd166" stroke-width="1.4" stroke-linejoin="round"/><text x="12" y="13.4" font-size="7" font-weight="700" text-anchor="middle" fill="#1f3c88" font-family="Arial">נ</text></svg>';
 let toastTimer = null;
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -1212,7 +1385,7 @@ function menorahSVG(filled, lit, fresh) {
   let cups = '';
   xs.forEach((x, i) => {
     const isF = filled.includes(i), isL = lit.includes(i), isNew = fresh.includes(i);
-    cups += `<path d="M${x - 13} 36 L${x + 13} 36 L${x + 8} 52 L${x - 8} 52 Z" fill="${isF ? '#ffd166' : '#fffaf0'}" stroke="${isNew ? '#e0475b' : '#1f3c88'}" stroke-width="${isNew ? 4 : 3}" stroke-linejoin="round"/>`;
+    cups += `<path d="M${x - 13} 36 L${x + 13} 36 L${x + 8} 52 L${x - 8} 52 Z" fill="${isF ? '#ffd166' : '#fffaf0'}" stroke="${isNew ? '#e0475b' : '#1f3c88'}" stroke-width="${isNew ? 4 : 3}" stroke-linejoin="round"${isNew ? ' class="fresh"' : ''}/>`;
     if (isL) cups += `<g filter="url(#glow)"><ellipse cx="${x}" cy="22" rx="8" ry="14" fill="#ff9f1c"/><ellipse cx="${x}" cy="25" rx="4" ry="8" fill="#fff3b0"/></g>`;
   });
   return `<svg class="menorah" viewBox="0 0 300 240" aria-label="Menorah">
@@ -1228,12 +1401,12 @@ function menorahSVG(filled, lit, fresh) {
 /* =========================================================
    SCREENS & FLOW
    ========================================================= */
-const SCREENS = ['scrTitle', 'scrHow', 'scrIntro', 'scrPause', 'scrDone', 'scrFail', 'scrWin'];
+const SCREENS = ['scrTitle', 'scrHow', 'scrStory', 'scrIntro', 'scrPause', 'scrDone', 'scrFail', 'scrWin'];
 function show(id) {
   SCREENS.forEach(s => $(s).hidden = s !== id);
   const playing = !id;
   $('hud').hidden = $('oilbar').hidden = $('progress').hidden = !(playing || id === 'scrPause');
-  $('homeLink').hidden = !(id === 'scrTitle' || id === 'scrHow');
+  $('homeLink').hidden = !(id === 'scrTitle' || id === 'scrHow' || id === 'scrStory');
 }
 
 function showTitle() {
@@ -1249,11 +1422,13 @@ function showTitle() {
     const b = document.createElement('button');
     const locked = i + 1 > save.unlocked, done = save.done.includes(i);
     b.className = 'lvbtn' + (locked ? ' locked' : '') + (done ? ' done' : '');
-    b.innerHTML = `${locked ? '🔒' : i + 1}<small>${L.name.replace('The ', '')}</small>`;
+    const st = save.stars[i] || 0;
+    b.innerHTML = `${locked ? '🔒' : i + 1}<small>${L.name.replace('The ', '')}</small><span class="st">${done ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</span>`;
     b.disabled = locked;
     b.addEventListener('click', () => { ensureAudio(); showIntro(i); });
     grid.appendChild(b);
   });
+  document.querySelectorAll('#speedToggle button').forEach(b => b.classList.toggle('on', (b.dataset.g === '1') === !!save.gentle));
   show('scrTitle');
 }
 
@@ -1264,6 +1439,7 @@ function showIntro(i) {
   $('introKicker').textContent = `Level ${i + 1} of 5`;
   $('introName').textContent = L.name;
   $('introBlurb').textContent = L.blurb;
+  $('introStory').innerHTML = L.story;
   $('introTarget').innerHTML = i === 4
     ? `Collect at least <b>${state.target}</b> drops of oil, then grab the <b>sealed jar</b> at the end!`
     : `Collect at least <b>${state.target}</b> drops of pure oil before the finish!`;
@@ -1299,12 +1475,14 @@ function showWin() {
   t += 1200;
   setTimeout(() => {
     $('nes').hidden = false; $('nes').classList.add('fadein'); $('winBtns').hidden = false;
+    const total = [0, 1, 2, 3, 4].reduce((a, i) => a + (save.stars[i] || 0), 0);
+    $('winStars').innerHTML = `${STAR_SVG('on')}<span>${total} of 15 stars${total === 15 ? '. Perfect!' : ''}</span>`;
     SFX.win(); confetti();
   }, t);
 }
-function confetti() {
+function confetti(count) {
   const cols = ['#ffd166', '#c08a1e', '#ffffff', '#1f3c88', '#fff3b0'];
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < (count || 70); i++) {
     const s = document.createElement('div');
     s.className = 'spark';
     s.style.left = Math.random() * 100 + 'vw';
@@ -1320,6 +1498,14 @@ function confetti() {
 // buttons
 $('btnPlay').addEventListener('click', () => { ensureAudio(); showIntro(save.done.length === 5 ? 0 : Math.min(4, save.unlocked - 1)); });
 $('btnHow').addEventListener('click', () => show('scrHow'));
+$('btnStory').addEventListener('click', () => { show('scrStory'); $('chapters').scrollTop = 0; });
+$('btnStoryBack').addEventListener('click', showTitle);
+$('btnReplay').addEventListener('click', () => showIntro(state.level));
+document.querySelectorAll('#speedToggle button').forEach(b => b.addEventListener('click', () => { save.gentle = b.dataset.g === '1'; persist(); showTitle(); }));
+$('icHammer').innerHTML = ICON_HAMMER.replace('#a06a35', '#8a5a2b');
+$('icDreidel').innerHTML = ICON_DREIDEL.replace(/fill="#fff"/g, 'fill="#1f3c88"').replace('fill="#1f3c88" font-family', 'fill="#ffd166" font-family');
+$('chapters').innerHTML = LEVELS.map((L, i) => `<div class="chapter"><h4><span>Chapter ${i + 1}</span>${L.name}</h4><p>${L.story}</p><p><i>${L.fact}</i></p></div>`).join('') +
+  `<div class="chapter"><h4><span>Chapter 6</span>The Miracle</h4><p>They lit the Menorah with the one small jar, which should have lasted just one day. But a miracle happened: it burned for <b>eight whole days</b>, until new pure oil was ready! On 25 Kislev the Beit Hamikdash was dedicated again, and the Chachamim made these days into Chanukah.</p><p><i>That's why we light the chanukiah for eight nights, say Hallel and Al HaNissim, and eat foods fried in oil like sufganiyot and latkes. On a dreidel, נ ג ה ש stand for <b>Nes Gadol Haya Sham</b>, "a great miracle happened there". In Eretz Yisrael the dreidels say פ instead: <b>Po</b>, "here"!</i></p></div>`;
 $('btnHowBack').addEventListener('click', showTitle);
 $('btnReset').addEventListener('click', () => { save.unlocked = 1; save.done = []; persist(); showTitle(); });
 $('btnGo').addEventListener('click', startPlay);
